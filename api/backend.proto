@@ -1,0 +1,228 @@
+syntax = "proto3";
+
+package hivesense;
+
+import "google/api/annotations.proto";
+
+option go_package = "hivesense/internal/pb;pb";
+
+service BackendService {
+
+  rpc ValidateDevice(ValidateDeviceRequest) returns (ValidateDeviceResponse);
+
+  rpc GetDeviceConfig(GetDeviceConfigRequest) returns (HiveConfig);
+
+  rpc Register(RegisterRequest) returns (AuthResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/register"
+      body: "*"
+    };
+  }
+
+  rpc Login(LoginRequest) returns (AuthResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/login"
+      body: "*"
+    };
+  }
+
+  rpc CreateHive(CreateHiveRequest) returns (Hive) {
+    option (google.api.http) = {
+      post: "/api/v1/hives"
+      body: "*"
+    };
+  }
+
+  rpc ListHives(ListHivesRequest) returns (ListHivesResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/hives"
+    };
+  }
+
+  rpc RegisterDevice(RegisterDeviceRequest) returns (RegisterDeviceResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/devices"
+      body: "*"
+    };
+  }
+
+  rpc BindDevice(BindDeviceRequest) returns (Device) {
+    option (google.api.http) = {
+      post: "/api/v1/devices/{device_id}/bind"
+      body: "*"
+    };
+  }
+
+  rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/devices"
+    };
+  }
+
+  rpc GetHiveConfig(GetHiveConfigRequest) returns (HiveConfig) {
+    option (google.api.http) = {
+      get: "/api/v1/hives/{hive_id}/config"
+    };
+  }
+
+  rpc UpdateHiveConfig(UpdateHiveConfigRequest) returns (HiveConfig) {
+    option (google.api.http) = {
+      put: "/api/v1/hives/{hive_id}/config"
+      body: "*"
+    };
+  }
+
+  rpc ListAlerts(ListAlertsRequest) returns (ListAlertsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/hives/{hive_id}/alerts"
+    };
+  }
+
+  rpc GetHiveState(GetHiveStateRequest) returns (HiveState) {
+    option (google.api.http) = {
+      get: "/api/v1/hives/{hive_id}/state"
+    };
+  }
+}
+
+message ValidateDeviceRequest {
+  string token = 1;
+}
+
+message ValidateDeviceResponse {
+  bool valid = 1;
+  string hive_id = 2;
+  string device_id = 3;
+  string device_type = 4;
+}
+
+message GetDeviceConfigRequest {
+  string device_id = 1;
+  string hive_id = 2;
+}
+
+message HiveConfig {
+  string hive_id = 1;
+  double temp_min_c = 2;
+  double temp_max_c = 3;
+  double humidity_min_pct = 4;
+  double humidity_max_pct = 5;
+  double weight_drop_kg = 6;
+  int32 send_interval_sec = 7;
+}
+
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string full_name = 3;
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message AuthResponse {
+  string token = 1;
+  int64 user_id = 2;
+  string email = 3;
+  string full_name = 4;
+}
+
+message CreateHiveRequest {
+  string name = 1;
+  string location = 2;
+}
+
+message Hive {
+  string id = 1;
+  int64 user_id = 2;
+  string name = 3;
+  string location = 4;
+  bool is_active = 5;
+  string created_at = 6;
+}
+
+message ListHivesRequest {}
+
+message ListHivesResponse {
+  repeated Hive hives = 1;
+}
+
+message RegisterDeviceRequest {
+  string serial = 1;
+  string token = 2;
+  string type = 3;
+}
+
+message RegisterDeviceResponse {
+  Device device = 1;
+  string token = 2;
+}
+
+message Device {
+  string id = 1;
+  string serial = 2;
+  string type = 3;
+  string hive_id = 4;
+  string status = 5;
+  string last_seen_at = 6;
+}
+
+message BindDeviceRequest {
+  string device_id = 1;
+  string hive_id = 2;
+}
+
+message ListDevicesRequest {
+  string hive_id = 1;
+}
+
+message ListDevicesResponse {
+  repeated Device devices = 1;
+}
+
+message GetHiveConfigRequest {
+  string hive_id = 1;
+}
+
+message UpdateHiveConfigRequest {
+  string hive_id = 1;
+  double temp_min_c = 2;
+  double temp_max_c = 3;
+  double humidity_min_pct = 4;
+  double humidity_max_pct = 5;
+  double weight_drop_kg = 6;
+  int32 send_interval_sec = 7;
+}
+
+message ListAlertsRequest {
+  string hive_id = 1;
+  int32 limit = 2;
+}
+
+message Alert {
+  int64 id = 1;
+  string hive_id = 2;
+  string type = 3;
+  string severity = 4;
+  string message = 5;
+  string status = 6;
+  string created_at = 7;
+}
+
+message ListAlertsResponse {
+  repeated Alert alerts = 1;
+}
+
+message GetHiveStateRequest {
+  string hive_id = 1;
+}
+
+message HiveState {
+  string hive_id = 1;
+  optional double temperature_c = 2;
+  optional double humidity_pct = 3;
+  optional double weight_kg = 4;
+  string updated_at = 5;
+}

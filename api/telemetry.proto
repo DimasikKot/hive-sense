@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package hivesense;
+
+import "google/protobuf/struct.proto";
+
+option go_package = "hivesense/internal/pb;pb";
+
+message TelemetryEvent {
+  string hive_id = 1;
+  string device_id = 2;
+  string timestamp = 3;
+
+  optional double temperature_c = 4;
+  optional double humidity_pct = 5;
+  optional double weight_kg = 6;
+
+  google.protobuf.Struct acoustic = 7;
+}
