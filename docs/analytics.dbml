@@ -1,0 +1,38 @@
+// Analytics DB (analytics_db) — история метрик и алерты.
+// Сгенерировано по схеме internal/storage/analyticspg/schema.go
+
+Table metrics {
+  id          bigint [increment, note: 'IDENTITY, не входит в PK']
+  hive_id     uuid [not null, note: 'совпадает с Backend hives.id; ключ партиционирования Kafka']
+  device_id   uuid [not null]
+  ts          timestamptz [not null]
+  temperature numeric(5,2)
+  humidity    numeric(5,2)
+  weight_kg   numeric(8,2)
+  acoustic    jsonb [note: 'спектр гула / акустические признаки']
+
+  indexes {
+    (hive_id, device_id, ts) [pk, name: 'pk_metrics', note: 'натуральный ключ события; ON CONFLICT DO NOTHING при повторной доставке Kafka']
+    (hive_id, ts) [name: 'idx_metrics_hive_ts', note: 'history queries']
+  }
+
+  Note: 'Time-series телеметрии'
+}
+
+Table alerts {
+  id         bigint [pk, increment]
+  hive_id    uuid [not null]
+  device_id  uuid
+  type       varchar(32) [not null, note: "temp_high | temp_low | humidity_high | humidity_low | weight_drop | swarm_risk | ..."]
+  severity   varchar(16) [not null, note: "warning | critical"]
+  message    text [not null]
+  status     varchar(16) [default: "'new'", note: "new | acknowledged | sent"]
+  created_at timestamptz [default: `now()`]
+
+  indexes {
+    (hive_id, created_at) [name: 'idx_alerts_hive_created']
+    (status) [name: 'idx_alerts_status', note: 'частичный индекс WHERE status = new']
+  }
+
+  Note: 'Формируется Analytics при отклонениях; отправка email и показ в Dashboard'
+}

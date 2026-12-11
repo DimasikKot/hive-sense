@@ -1,0 +1,53 @@
+// Backend DB (backend_db) — пользователи, ульи, устройства, конфигурации.
+// Сгенерировано по схеме internal/storage/backendpg/schema.go
+
+Table users {
+  id            bigint [pk, increment]
+  email         varchar(255) [unique, not null, note: 'нормализуется в lower-case']
+  password_hash varchar(255) [not null]
+  full_name     varchar(255) [not null]
+  created_at    timestamptz [default: `now()`]
+
+  Note: 'Пасечник — владелец ульев и устройств'
+}
+
+Table hives {
+  id         uuid [pk, default: `gen_random_uuid()`]
+  user_id    bigint [not null]
+  name       varchar(255) [not null]
+  location   varchar(500) [default: "''"]
+  is_active  boolean [default: true, note: 'false → ValidateDevice отклоняет телеметрию']
+  created_at timestamptz [default: `now()`]
+
+  Note: 'Улей; hive_id — ключ партиционирования Kafka и часть Redis-ключей'
+}
+
+Table devices {
+  id           uuid [pk, default: `gen_random_uuid()`]
+  serial       varchar(128) [unique, not null, note: 'заводской серийный номер']
+  token_hash   varchar(255) [unique, not null, note: 'SHA-256 токена устройства; plaintext не хранится']
+  type         varchar(32) [not null, note: "combined | microclimate | weight | acoustic"]
+  hive_id      uuid [note: 'NULL до привязки; ON DELETE SET NULL']
+  status       varchar(16) [default: "'pending'", note: "pending | active | blocked"]
+  last_seen_at timestamptz
+  created_at   timestamptz [default: `now()`]
+
+  Note: 'IoT-модуль на улье; hive_id заполняется при BindDevice'
+}
+
+Table hive_configs {
+  hive_id           uuid [pk]
+  temp_min_c        numeric(5,2) [default: 30.0, note: 'нижний порог t° расплодной зоны']
+  temp_max_c        numeric(5,2) [default: 36.0, note: 'верхний порог t°']
+  humidity_min_pct  numeric(5,2) [default: 50.0]
+  humidity_max_pct  numeric(5,2) [default: 80.0]
+  weight_drop_kg    numeric(6,2) [default: 2.0, note: 'резкий спад веса → риск роения']
+  send_interval_sec integer [default: 300, note: 'период отправки телеметрии, сек']
+  updated_at        timestamptz [default: `now()`]
+
+  Note: '1:1 с hives; возвращается gRPC-методом GetHiveConfig'
+}
+
+Ref: hives.user_id > users.id [delete: cascade]
+Ref: devices.hive_id >? hives.id [delete: set null]
+Ref: hive_configs.hive_id - hives.id [delete: cascade]
