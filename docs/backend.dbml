@@ -1,5 +1,3 @@
-// Backend DB (backend_db) — пользователи, ульи, устройства, конфигурации.
-// Сгенерировано по схеме internal/storage/backendpg/schema.go
 
 Table users {
   id            bigint [pk, increment]

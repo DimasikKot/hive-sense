@@ -1,0 +1,10 @@
+redis_addr: "localhost:6382"
+kafka_broker: "localhost:9092"
+backend_grpc_addr: "localhost:50051"
+database:
+  host: localhost
+  port: 5432
+  username: hive
+  password: hive
+  name: analytics_db
+  ssl_mode: disable

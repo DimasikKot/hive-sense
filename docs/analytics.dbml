@@ -1,5 +1,3 @@
-// Analytics DB (analytics_db) — история метрик и алерты.
-// Сгенерировано по схеме internal/storage/analyticspg/schema.go
 
 Table metrics {
   id          bigint [increment, note: 'IDENTITY, не входит в PK']

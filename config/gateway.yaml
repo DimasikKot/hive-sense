@@ -1,0 +1,11 @@
+http_addr: ":8081"
+redis_addr: "localhost:6381"
+kafka_broker: "localhost:9092"
+backend_grpc_addr: "localhost:50051"
+database:
+  host: localhost
+  port: 5432
+  username: hive
+  password: hive
+  name: backend_db
+  ssl_mode: disable
