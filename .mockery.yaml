@@ -1,0 +1,40 @@
+packages:
+    hivesense/internal/services/backendsvc:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mock_{{.InterfaceName}}.go"
+            structname: "{{.InterfaceName}}"
+            outpkg: "mocks"
+        interfaces:
+            Store:
+            AnalyticsReader:
+            SnapshotCache:
+    hivesense/internal/analytics:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mock_{{.InterfaceName}}.go"
+            structname: "{{.InterfaceName}}"
+            outpkg: "mocks"
+        interfaces:
+            MetricsStore:
+            ConfigResolver:
+            ConfigBackend:
+            EventProcessor:
+    hivesense/internal/gateway:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mock_{{.InterfaceName}}.go"
+            structname: "{{.InterfaceName}}"
+            outpkg: "mocks"
+        interfaces:
+            BackendClient:
+            Cache:
+            Producer:
+    hivesense/internal/api/backendapi:
+        config:
+            dir: "{{.InterfaceDir}}/mocks"
+            filename: "mock_{{.InterfaceName}}.go"
+            structname: "{{.InterfaceName}}"
+            outpkg: "mocks"
+        interfaces:
+            SessionStore:
