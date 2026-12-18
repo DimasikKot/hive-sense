@@ -3,8 +3,15 @@ set -eu
 
 cd "$(dirname "$0")/.."
 
-PROTOC="${PROTOC:-protoc}"
-PROTOC_INCLUDE="${PROTOC_INCLUDE:-C:/Users/DKot/protoc/include}"
+if [ -x "/c/Users/DKot/protoc/bin/protoc" ] && command -v protoc >/dev/null 2>&1; then
+    export PATH="/c/Users/DKot/go/bin:$PATH"
+    PROTOC="protoc"
+else
+    PROTOC="/c/Users/DKot/protoc/bin/protoc"
+    export PATH="/c/Users/DKot/protoc/bin:/c/Users/DKot/go/bin:$PATH"
+fi
+
+PROTOC_INCLUDE="${PROTOC_INCLUDE:-/c/Users/DKot/protoc/include}"
 
 INCLUDES=(-I ./api)
 if [ -d "$PROTOC_INCLUDE" ]; then

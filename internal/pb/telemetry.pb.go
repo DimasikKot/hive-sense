@@ -22,20 +22,15 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// TelemetryEvent — событие телеметрии, публикуемое Telemetry-Gateway
-// в топик Kafka hive-telemetry-raw. Ключ партиционирования — hive_id.
 type TelemetryEvent struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	HiveId   string                 `protobuf:"bytes,1,opt,name=hive_id,json=hiveId,proto3" json:"hive_id,omitempty"`
-	DeviceId string                 `protobuf:"bytes,2,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// RFC3339, метка времени снятия показаний на устройстве.
-	Timestamp string `protobuf:"bytes,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	// Каждое поле опционально: модуль может не иметь всех датчиков.
-	TemperatureC *float64 `protobuf:"fixed64,4,opt,name=temperature_c,json=temperatureC,proto3,oneof" json:"temperature_c,omitempty"`
-	HumidityPct  *float64 `protobuf:"fixed64,5,opt,name=humidity_pct,json=humidityPct,proto3,oneof" json:"humidity_pct,omitempty"`
-	WeightKg     *float64 `protobuf:"fixed64,6,opt,name=weight_kg,json=weightKg,proto3,oneof" json:"weight_kg,omitempty"`
-	// Акустические признаки (спектр гула и т.п.) в свободной форме.
-	Acoustic      *structpb.Struct `protobuf:"bytes,7,opt,name=acoustic,proto3" json:"acoustic,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	HiveId        string                 `protobuf:"bytes,1,opt,name=hive_id,json=hiveId,proto3" json:"hive_id,omitempty"`
+	DeviceId      string                 `protobuf:"bytes,2,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	Timestamp     string                 `protobuf:"bytes,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	TemperatureC  *float64               `protobuf:"fixed64,4,opt,name=temperature_c,json=temperatureC,proto3,oneof" json:"temperature_c,omitempty"`
+	HumidityPct   *float64               `protobuf:"fixed64,5,opt,name=humidity_pct,json=humidityPct,proto3,oneof" json:"humidity_pct,omitempty"`
+	WeightKg      *float64               `protobuf:"fixed64,6,opt,name=weight_kg,json=weightKg,proto3,oneof" json:"weight_kg,omitempty"`
+	Acoustic      *structpb.Struct       `protobuf:"bytes,7,opt,name=acoustic,proto3" json:"acoustic,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

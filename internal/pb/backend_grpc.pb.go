@@ -37,15 +37,8 @@ const (
 // BackendServiceClient is the client API for BackendService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-//
-// BackendService — gRPC-сервер Backend.
-// Машинные методы (ValidateDevice, GetDeviceConfig) вызывают Telemetry-Gateway
-// и Analytics; пользовательские методы обслуживают Dashboard через grpc-gateway.
 type BackendServiceClient interface {
-	// ValidateDevice проверяет токен устройства и активность улья.
 	ValidateDevice(ctx context.Context, in *ValidateDeviceRequest, opts ...grpc.CallOption) (*ValidateDeviceResponse, error)
-	// GetDeviceConfig возвращает конфигурацию улья для устройства.
-	// Используется шлюзом и Analytics при промахе Redis-кэша.
 	GetDeviceConfig(ctx context.Context, in *GetDeviceConfigRequest, opts ...grpc.CallOption) (*HiveConfig, error)
 	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*AuthResponse, error)
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*AuthResponse, error)
@@ -56,10 +49,7 @@ type BackendServiceClient interface {
 	ListDevices(ctx context.Context, in *ListDevicesRequest, opts ...grpc.CallOption) (*ListDevicesResponse, error)
 	GetHiveConfig(ctx context.Context, in *GetHiveConfigRequest, opts ...grpc.CallOption) (*HiveConfig, error)
 	UpdateHiveConfig(ctx context.Context, in *UpdateHiveConfigRequest, opts ...grpc.CallOption) (*HiveConfig, error)
-	// ListAlerts проксирует алерты из Analytics DB (Backend читает её при запросе).
 	ListAlerts(ctx context.Context, in *ListAlertsRequest, opts ...grpc.CallOption) (*ListAlertsResponse, error)
-	// GetHiveState возвращает последний снимок состояния улья
-	// (STATE:{HIVE_ID} в Redis; при промахе — чтение из Analytics DB).
 	GetHiveState(ctx context.Context, in *GetHiveStateRequest, opts ...grpc.CallOption) (*HiveState, error)
 }
 
@@ -204,15 +194,8 @@ func (c *backendServiceClient) GetHiveState(ctx context.Context, in *GetHiveStat
 // BackendServiceServer is the server API for BackendService service.
 // All implementations must embed UnimplementedBackendServiceServer
 // for forward compatibility.
-//
-// BackendService — gRPC-сервер Backend.
-// Машинные методы (ValidateDevice, GetDeviceConfig) вызывают Telemetry-Gateway
-// и Analytics; пользовательские методы обслуживают Dashboard через grpc-gateway.
 type BackendServiceServer interface {
-	// ValidateDevice проверяет токен устройства и активность улья.
 	ValidateDevice(context.Context, *ValidateDeviceRequest) (*ValidateDeviceResponse, error)
-	// GetDeviceConfig возвращает конфигурацию улья для устройства.
-	// Используется шлюзом и Analytics при промахе Redis-кэша.
 	GetDeviceConfig(context.Context, *GetDeviceConfigRequest) (*HiveConfig, error)
 	Register(context.Context, *RegisterRequest) (*AuthResponse, error)
 	Login(context.Context, *LoginRequest) (*AuthResponse, error)
@@ -223,10 +206,7 @@ type BackendServiceServer interface {
 	ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error)
 	GetHiveConfig(context.Context, *GetHiveConfigRequest) (*HiveConfig, error)
 	UpdateHiveConfig(context.Context, *UpdateHiveConfigRequest) (*HiveConfig, error)
-	// ListAlerts проксирует алерты из Analytics DB (Backend читает её при запросе).
 	ListAlerts(context.Context, *ListAlertsRequest) (*ListAlertsResponse, error)
-	// GetHiveState возвращает последний снимок состояния улья
-	// (STATE:{HIVE_ID} в Redis; при промахе — чтение из Analytics DB).
 	GetHiveState(context.Context, *GetHiveStateRequest) (*HiveState, error)
 	mustEmbedUnimplementedBackendServiceServer()
 }

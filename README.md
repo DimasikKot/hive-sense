@@ -19,3 +19,23 @@
 - Telemetry-Gateway - приём данных от устройств.
 - Backend - основная бизнес-логика и работа с данными.
 - Analytics - анализ показателей и формирование предупреждений.
+
+## Запуск
+
+```sh
+make generate-api
+make up
+```
+
+После запуска сервисы будут доступны на следующих портах:
+- Backend: `http://localhost:8080`
+- Telemetry-Gateway: `http://localhost:8081`
+- PostgreSQL: `http://localhost:5432`
+- Redis: `http://localhost:6380/6381/6382`
+- Kafka: `http://localhost:9092`
+
+## Swagger UI
+
+Swagger UI доступен на `http://localhost:8080/docs`.
+
+Позже будут скрины, пока что так.

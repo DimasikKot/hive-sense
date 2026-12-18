@@ -100,7 +100,6 @@
         "parameters": [
           {
             "name": "hiveId",
-            "description": "Если пусто — все устройства пользователя.",
             "in": "query",
             "required": false,
             "type": "string"
@@ -233,7 +232,6 @@
     },
     "/api/v1/hives/{hiveId}/alerts": {
       "get": {
-        "summary": "ListAlerts проксирует алерты из Analytics DB (Backend читает её при запросе).",
         "operationId": "BackendService_ListAlerts",
         "responses": {
           "200": {
@@ -337,7 +335,6 @@
     },
     "/api/v1/hives/{hiveId}/state": {
       "get": {
-        "summary": "GetHiveState возвращает последний снимок состояния улья\n(STATE:{HIVE_ID} в Redis; при промахе — чтение из Analytics DB).",
         "operationId": "BackendService_GetHiveState",
         "responses": {
           "200": {
@@ -548,8 +545,7 @@
         },
         "temperatureC": {
           "type": "number",
-          "format": "double",
-          "description": "Последние показания; поля отсутствуют, если данных нет."
+          "format": "double"
         },
         "humidityPct": {
           "type": "number",
@@ -621,8 +617,7 @@
           "type": "string"
         },
         "type": {
-          "type": "string",
-          "title": "combined | microclimate | weight | acoustic"
+          "type": "string"
         }
       }
     },
@@ -633,8 +628,7 @@
           "$ref": "#/definitions/hivesenseDevice"
         },
         "token": {
-          "type": "string",
-          "description": "Токен возвращается один раз — хранится только его хэш."
+          "type": "string"
         }
       }
     },

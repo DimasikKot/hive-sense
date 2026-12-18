@@ -135,10 +135,9 @@ func (x *ValidateDeviceResponse) GetDeviceType() string {
 }
 
 type GetDeviceConfigRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Один из двух идентификаторов.
-	DeviceId      string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	HiveId        string `protobuf:"bytes,2,opt,name=hive_id,json=hiveId,proto3" json:"hive_id,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DeviceId      string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	HiveId        string                 `protobuf:"bytes,2,opt,name=hive_id,json=hiveId,proto3" json:"hive_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -679,7 +678,7 @@ type RegisterDeviceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Serial        string                 `protobuf:"bytes,1,opt,name=serial,proto3" json:"serial,omitempty"`
 	Token         string                 `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
-	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"` // combined | microclimate | weight | acoustic
+	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -736,10 +735,9 @@ func (x *RegisterDeviceRequest) GetType() string {
 }
 
 type RegisterDeviceResponse struct {
-	state  protoimpl.MessageState `protogen:"open.v1"`
-	Device *Device                `protobuf:"bytes,1,opt,name=device,proto3" json:"device,omitempty"`
-	// Токен возвращается один раз — хранится только его хэш.
-	Token         string `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Device        *Device                `protobuf:"bytes,1,opt,name=device,proto3" json:"device,omitempty"`
+	Token         string                 `protobuf:"bytes,2,opt,name=token,proto3" json:"token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -925,9 +923,8 @@ func (x *BindDeviceRequest) GetHiveId() string {
 }
 
 type ListDevicesRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Если пусто — все устройства пользователя.
-	HiveId        string `protobuf:"bytes,1,opt,name=hive_id,json=hiveId,proto3" json:"hive_id,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	HiveId        string                 `protobuf:"bytes,1,opt,name=hive_id,json=hiveId,proto3" json:"hive_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1382,13 +1379,12 @@ func (x *GetHiveStateRequest) GetHiveId() string {
 }
 
 type HiveState struct {
-	state  protoimpl.MessageState `protogen:"open.v1"`
-	HiveId string                 `protobuf:"bytes,1,opt,name=hive_id,json=hiveId,proto3" json:"hive_id,omitempty"`
-	// Последние показания; поля отсутствуют, если данных нет.
-	TemperatureC  *float64 `protobuf:"fixed64,2,opt,name=temperature_c,json=temperatureC,proto3,oneof" json:"temperature_c,omitempty"`
-	HumidityPct   *float64 `protobuf:"fixed64,3,opt,name=humidity_pct,json=humidityPct,proto3,oneof" json:"humidity_pct,omitempty"`
-	WeightKg      *float64 `protobuf:"fixed64,4,opt,name=weight_kg,json=weightKg,proto3,oneof" json:"weight_kg,omitempty"`
-	UpdatedAt     string   `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	HiveId        string                 `protobuf:"bytes,1,opt,name=hive_id,json=hiveId,proto3" json:"hive_id,omitempty"`
+	TemperatureC  *float64               `protobuf:"fixed64,2,opt,name=temperature_c,json=temperatureC,proto3,oneof" json:"temperature_c,omitempty"`
+	HumidityPct   *float64               `protobuf:"fixed64,3,opt,name=humidity_pct,json=humidityPct,proto3,oneof" json:"humidity_pct,omitempty"`
+	WeightKg      *float64               `protobuf:"fixed64,4,opt,name=weight_kg,json=weightKg,proto3,oneof" json:"weight_kg,omitempty"`
+	UpdatedAt     string                 `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
