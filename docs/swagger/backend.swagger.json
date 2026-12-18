@@ -1,0 +1,701 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "backend.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "BackendService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "BackendService_Login",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseAuthResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/hivesenseLoginRequest"
+            }
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "BackendService_Register",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseAuthResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/hivesenseRegisterRequest"
+            }
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      }
+    },
+    "/api/v1/devices": {
+      "get": {
+        "operationId": "BackendService_ListDevices",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseListDevicesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "hiveId",
+            "description": "Если пусто — все устройства пользователя.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      },
+      "post": {
+        "operationId": "BackendService_RegisterDevice",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseRegisterDeviceResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/hivesenseRegisterDeviceRequest"
+            }
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      }
+    },
+    "/api/v1/devices/{deviceId}/bind": {
+      "post": {
+        "operationId": "BackendService_BindDevice",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseDevice"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "deviceId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BackendServiceBindDeviceBody"
+            }
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      }
+    },
+    "/api/v1/hives": {
+      "get": {
+        "operationId": "BackendService_ListHives",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseListHivesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "BackendService"
+        ]
+      },
+      "post": {
+        "operationId": "BackendService_CreateHive",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseHive"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/hivesenseCreateHiveRequest"
+            }
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      }
+    },
+    "/api/v1/hives/{hiveId}/alerts": {
+      "get": {
+        "summary": "ListAlerts проксирует алерты из Analytics DB (Backend читает её при запросе).",
+        "operationId": "BackendService_ListAlerts",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseListAlertsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "hiveId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      }
+    },
+    "/api/v1/hives/{hiveId}/config": {
+      "get": {
+        "operationId": "BackendService_GetHiveConfig",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseHiveConfig"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "hiveId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      },
+      "put": {
+        "operationId": "BackendService_UpdateHiveConfig",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseHiveConfig"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "hiveId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BackendServiceUpdateHiveConfigBody"
+            }
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      }
+    },
+    "/api/v1/hives/{hiveId}/state": {
+      "get": {
+        "summary": "GetHiveState возвращает последний снимок состояния улья\n(STATE:{HIVE_ID} в Redis; при промахе — чтение из Analytics DB).",
+        "operationId": "BackendService_GetHiveState",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hivesenseHiveState"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "hiveId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "BackendService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "BackendServiceBindDeviceBody": {
+      "type": "object",
+      "properties": {
+        "hiveId": {
+          "type": "string"
+        }
+      }
+    },
+    "BackendServiceUpdateHiveConfigBody": {
+      "type": "object",
+      "properties": {
+        "tempMinC": {
+          "type": "number",
+          "format": "double"
+        },
+        "tempMaxC": {
+          "type": "number",
+          "format": "double"
+        },
+        "humidityMinPct": {
+          "type": "number",
+          "format": "double"
+        },
+        "humidityMaxPct": {
+          "type": "number",
+          "format": "double"
+        },
+        "weightDropKg": {
+          "type": "number",
+          "format": "double"
+        },
+        "sendIntervalSec": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "hivesenseAlert": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        },
+        "hiveId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      }
+    },
+    "hivesenseAuthResponse": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "email": {
+          "type": "string"
+        },
+        "fullName": {
+          "type": "string"
+        }
+      }
+    },
+    "hivesenseCreateHiveRequest": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        }
+      }
+    },
+    "hivesenseDevice": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "serial": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "hiveId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "lastSeenAt": {
+          "type": "string"
+        }
+      }
+    },
+    "hivesenseHive": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      }
+    },
+    "hivesenseHiveConfig": {
+      "type": "object",
+      "properties": {
+        "hiveId": {
+          "type": "string"
+        },
+        "tempMinC": {
+          "type": "number",
+          "format": "double"
+        },
+        "tempMaxC": {
+          "type": "number",
+          "format": "double"
+        },
+        "humidityMinPct": {
+          "type": "number",
+          "format": "double"
+        },
+        "humidityMaxPct": {
+          "type": "number",
+          "format": "double"
+        },
+        "weightDropKg": {
+          "type": "number",
+          "format": "double"
+        },
+        "sendIntervalSec": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "hivesenseHiveState": {
+      "type": "object",
+      "properties": {
+        "hiveId": {
+          "type": "string"
+        },
+        "temperatureC": {
+          "type": "number",
+          "format": "double",
+          "description": "Последние показания; поля отсутствуют, если данных нет."
+        },
+        "humidityPct": {
+          "type": "number",
+          "format": "double"
+        },
+        "weightKg": {
+          "type": "number",
+          "format": "double"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "hivesenseListAlertsResponse": {
+      "type": "object",
+      "properties": {
+        "alerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/hivesenseAlert"
+          }
+        }
+      }
+    },
+    "hivesenseListDevicesResponse": {
+      "type": "object",
+      "properties": {
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/hivesenseDevice"
+          }
+        }
+      }
+    },
+    "hivesenseListHivesResponse": {
+      "type": "object",
+      "properties": {
+        "hives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/hivesenseHive"
+          }
+        }
+      }
+    },
+    "hivesenseLoginRequest": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        }
+      }
+    },
+    "hivesenseRegisterDeviceRequest": {
+      "type": "object",
+      "properties": {
+        "serial": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "title": "combined | microclimate | weight | acoustic"
+        }
+      }
+    },
+    "hivesenseRegisterDeviceResponse": {
+      "type": "object",
+      "properties": {
+        "device": {
+          "$ref": "#/definitions/hivesenseDevice"
+        },
+        "token": {
+          "type": "string",
+          "description": "Токен возвращается один раз — хранится только его хэш."
+        }
+      }
+    },
+    "hivesenseRegisterRequest": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "fullName": {
+          "type": "string"
+        }
+      }
+    },
+    "hivesenseValidateDeviceResponse": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "hiveId": {
+          "type": "string"
+        },
+        "deviceId": {
+          "type": "string"
+        },
+        "deviceType": {
+          "type": "string"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}
