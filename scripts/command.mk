@@ -35,8 +35,12 @@ compose-config:
 smoke:
 	@sh scripts/smoke.sh
 
+.PHONY: e2e
+e2e:
+	@sh scripts/e2e.sh
+
 .PHONY: check
-check: vet cov compose-config up smoke
+check: vet cov compose-config up smoke e2e
 
 .PHONY: demo
 demo: check
