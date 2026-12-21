@@ -15,15 +15,31 @@ down:
 down-reset:
 	docker compose down -v
 
+.PHONY: vet
+vet:
+	go vet ./cmd/... ./config/... ./internal/...
+
 .PHONY: cov
 cov:
-	@pkgs=$$(go list ./... | while read p; do d=$${p#hivesense/}; [ "$$d" = "$$p" ] && d=.; if ls "$$d"/*_test.go >/dev/null 2>&1; then echo "$$p"; fi; done | paste -sd, -); \
-	go test -coverpkg="$$pkgs" -coverprofile=cover.out ./... && \
-	go tool cover -func=cover.out | tail -1
+	@sh scripts/coverage.sh
 
 .PHONY: test
 test:
 	go test ./...
+
+.PHONY: compose-config
+compose-config:
+	docker compose config -q
+
+.PHONY: smoke
+smoke:
+	@sh scripts/smoke.sh
+
+.PHONY: check
+check: vet cov compose-config up smoke
+
+.PHONY: demo
+demo: check
 
 .PHONY: mock
 mock:

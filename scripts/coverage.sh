@@ -9,4 +9,7 @@ pkgs=$(go list ./... | while read p; do
 done | paste -sd, -)
 
 go test -count=1 -coverpkg="$pkgs" -coverprofile=cover.out ./...
-go tool cover -func=cover.out | tail -1
+total_line=$(go tool cover -func=cover.out | awk '$1 == "total:" {print; exit}')
+echo "$total_line"
+coverage=$(printf '%s\n' "$total_line" | awk '{gsub(/%/, "", $3); print $3}')
+awk -v coverage="$coverage" 'BEGIN { exit (coverage + 0 < 50) }'

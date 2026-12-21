@@ -37,5 +37,3 @@ make up
 ## Swagger UI
 
 Swagger UI доступен на `http://localhost:8080/docs`.
-
-Позже будут скрины, пока что так.
