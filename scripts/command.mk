@@ -52,3 +52,7 @@ mock:
 .PHONY: logs
 logs:
 	docker compose logs -f $(or $(SVC),backend)
+
+.PHONY: logs-all
+logs-all:
+	docker compose logs -f
