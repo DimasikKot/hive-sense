@@ -3,7 +3,7 @@
 package mocks
 
 import (
-	analyticspg "hivesense/internal/storage/analyticspg"
+	analyticspg "hivesense/internal/analytics/storage/analyticspg"
 
 	context "context"
 

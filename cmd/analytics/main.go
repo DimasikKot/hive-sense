@@ -11,9 +11,8 @@ import (
 
 	"hivesense/config"
 	"hivesense/internal/analytics"
-	"hivesense/internal/bootstrap"
-	"hivesense/internal/gateway"
-	"hivesense/internal/storage/analyticspg"
+	"hivesense/internal/analytics/storage/analyticspg"
+	"hivesense/internal/backend/client"
 )
 
 func main() {
@@ -25,7 +24,7 @@ func main() {
 		log.Fatalf("load config: %v", err)
 	}
 
-	conn, client, err := bootstrap.DialBackendGRPC(cfg.BackendGRPCAddr)
+	conn, backend, err := client.DialBackendGRPC(cfg.BackendGRPCAddr)
 	if err != nil {
 		log.Fatalf("backend grpc: %v", err)
 	}
@@ -42,8 +41,8 @@ func main() {
 	}
 	defer analyticsDB.Close()
 
-	svc := analytics.NewService(analyticsDB, analytics.NewConfigCache(rdb, client))
-	consumer := analytics.NewConsumer([]string{cfg.KafkaBroker}, gateway.Topic, svc)
+	svc := analytics.NewService(analyticsDB, analytics.NewConfigCache(rdb, backend))
+	consumer := analytics.NewConsumer([]string{cfg.KafkaBroker}, analytics.Topic, svc)
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()

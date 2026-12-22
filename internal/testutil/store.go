@@ -9,9 +9,9 @@ import (
 
 	"github.com/google/uuid"
 
+	"hivesense/internal/analytics/storage/analyticspg"
+	"hivesense/internal/backend/storage/backendpg"
 	"hivesense/internal/models"
-	"hivesense/internal/storage/analyticspg"
-	"hivesense/internal/storage/backendpg"
 )
 
 type FakeStore struct {

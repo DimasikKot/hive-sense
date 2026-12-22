@@ -11,10 +11,10 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
+	"hivesense/internal/analytics/storage/analyticspg"
+	"hivesense/internal/backend/services/backendsvc"
 	"hivesense/internal/models"
 	"hivesense/internal/pb"
-	"hivesense/internal/services/backendsvc"
-	"hivesense/internal/storage/analyticspg"
 )
 
 type SessionStore interface {

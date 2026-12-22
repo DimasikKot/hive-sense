@@ -14,7 +14,7 @@ import (
 	"google.golang.org/grpc"
 
 	"hivesense/config"
-	"hivesense/internal/bootstrap"
+	"hivesense/internal/backend/bootstrap"
 	"hivesense/internal/pb"
 )
 

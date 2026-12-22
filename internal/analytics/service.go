@@ -10,7 +10,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"hivesense/internal/storage/analyticspg"
+	"hivesense/internal/analytics/storage/analyticspg"
 )
 
 const AlertDedupeWindow = time.Hour

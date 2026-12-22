@@ -10,8 +10,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
 
+	"hivesense/internal/analytics/storage/analyticspg"
 	"hivesense/internal/models"
-	"hivesense/internal/storage/analyticspg"
 )
 
 const SnapshotTTL = 60 * time.Second

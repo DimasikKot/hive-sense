@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/suite"
 
+	"hivesense/internal/analytics/storage/analyticspg"
+	"hivesense/internal/backend/services/backendsvc/mocks"
 	"hivesense/internal/models"
-	"hivesense/internal/services/backendsvc/mocks"
-	"hivesense/internal/storage/analyticspg"
 )
 
 type BackendServiceMockSuite struct {

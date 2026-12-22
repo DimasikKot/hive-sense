@@ -9,9 +9,9 @@ import (
 	"github.com/google/uuid"
 	"google.golang.org/grpc/metadata"
 
+	"hivesense/internal/analytics/storage/analyticspg"
+	"hivesense/internal/backend/services/backendsvc"
 	"hivesense/internal/pb"
-	"hivesense/internal/services/backendsvc"
-	"hivesense/internal/storage/analyticspg"
 	"hivesense/internal/testutil"
 )
 

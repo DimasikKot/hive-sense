@@ -11,7 +11,10 @@ import (
 	"github.com/segmentio/kafka-go"
 )
 
-const ConsumerGroup = "hive-brain-workers"
+const (
+	Topic         = "hive-telemetry-raw"
+	ConsumerGroup = "hive-brain-workers"
+)
 
 type EventProcessor interface {
 	ProcessEvent(ctx context.Context, event TelemetryEvent) error

@@ -4,7 +4,7 @@ package mocks
 
 import (
 	context "context"
-	analyticspg "hivesense/internal/storage/analyticspg"
+	analyticspg "hivesense/internal/analytics/storage/analyticspg"
 
 	mock "github.com/stretchr/testify/mock"
 

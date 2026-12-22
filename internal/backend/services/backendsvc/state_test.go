@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"hivesense/internal/analytics/storage/analyticspg"
 	"hivesense/internal/models"
-	"hivesense/internal/storage/analyticspg"
 	"hivesense/internal/testutil"
 )
 

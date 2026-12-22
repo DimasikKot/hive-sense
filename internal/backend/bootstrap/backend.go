@@ -2,20 +2,16 @@ package bootstrap
 
 import (
 	"context"
-	"fmt"
 	"log"
 
 	"github.com/redis/go-redis/v9"
-	"google.golang.org/grpc"
-	"google.golang.org/grpc/credentials/insecure"
 
 	"hivesense/config"
-	"hivesense/internal/api/backendapi"
-	"hivesense/internal/pb"
-	"hivesense/internal/services/backendsvc"
-	"hivesense/internal/storage/analyticspg"
-	"hivesense/internal/storage/backendpg"
-	"hivesense/internal/storage/sessionstore"
+	"hivesense/internal/analytics/storage/analyticspg"
+	"hivesense/internal/backend/api/backendapi"
+	"hivesense/internal/backend/services/backendsvc"
+	"hivesense/internal/backend/storage/backendpg"
+	"hivesense/internal/backend/storage/sessionstore"
 )
 
 type BackendComponents struct {
@@ -55,12 +51,4 @@ func InitBackend(cfg *config.Config) *BackendComponents {
 		BackendDB:   backendDB,
 		AnalyticsDB: analyticsDB,
 	}
-}
-
-func DialBackendGRPC(addr string) (*grpc.ClientConn, pb.BackendServiceClient, error) {
-	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
-	if err != nil {
-		return nil, nil, fmt.Errorf("dial backend grpc: %w", err)
-	}
-	return conn, pb.NewBackendServiceClient(conn), nil
 }

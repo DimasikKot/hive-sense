@@ -10,7 +10,7 @@ import (
 	"github.com/segmentio/kafka-go"
 
 	"hivesense/config"
-	"hivesense/internal/bootstrap"
+	"hivesense/internal/backend/client"
 	"hivesense/internal/gateway"
 )
 
@@ -23,7 +23,7 @@ func main() {
 		log.Fatalf("load config: %v", err)
 	}
 
-	conn, client, err := bootstrap.DialBackendGRPC(cfg.BackendGRPCAddr)
+	conn, backend, err := client.DialBackendGRPC(cfg.BackendGRPCAddr)
 	if err != nil {
 		log.Fatalf("backend grpc: %v", err)
 	}
@@ -43,7 +43,7 @@ func main() {
 	}
 	defer producer.Close()
 
-	handler := gateway.NewHandler(client, gateway.NewConfigCache(rdb), producer)
+	handler := gateway.NewHandler(backend, gateway.NewConfigCache(rdb), producer)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/v1/telemetry", handler.Telemetry)

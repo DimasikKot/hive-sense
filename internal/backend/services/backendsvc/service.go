@@ -13,8 +13,8 @@ import (
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 
+	"hivesense/internal/backend/storage/backendpg"
 	"hivesense/internal/models"
-	"hivesense/internal/storage/backendpg"
 )
 
 type Store interface {

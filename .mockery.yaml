@@ -1,5 +1,5 @@
 packages:
-    hivesense/internal/services/backendsvc:
+    hivesense/internal/backend/services/backendsvc:
         config:
             dir: "{{.InterfaceDir}}/mocks"
             filename: "mock_{{.InterfaceName}}.go"
@@ -30,7 +30,7 @@ packages:
             BackendClient:
             Cache:
             Producer:
-    hivesense/internal/api/backendapi:
+    hivesense/internal/backend/api/backendapi:
         config:
             dir: "{{.InterfaceDir}}/mocks"
             filename: "mock_{{.InterfaceName}}.go"

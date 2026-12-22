@@ -12,7 +12,7 @@ import (
 
 	"hivesense/internal/analytics"
 	"hivesense/internal/analytics/mocks"
-	"hivesense/internal/storage/analyticspg"
+	"hivesense/internal/analytics/storage/analyticspg"
 )
 
 type AnalyticsServiceMockSuite struct {
