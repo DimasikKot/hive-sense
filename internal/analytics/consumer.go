@@ -50,7 +50,6 @@ func (c *Consumer) Run(ctx context.Context) {
 				return
 			}
 			log.Printf("fetch message: %v", err)
-			time.Sleep(time.Second)
 			continue
 		}
 
@@ -65,7 +64,6 @@ func (c *Consumer) Run(ctx context.Context) {
 			}
 
 			log.Printf("process event: %v", err)
-			time.Sleep(500 * time.Millisecond)
 			continue
 		}
 		if err := c.reader.CommitMessages(ctx, msg); err != nil {
